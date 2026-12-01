@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+/* =====================================================================
+   DESIGN TOKENS
+   Warm paper, ink linework, two restrained accents:
+   flow (teal)  = data in motion, tokens, useful work
+   pile (amber) = waiting, waste, bottlenecks
+   Raw values live on :root so dark mode can swap them; @theme inline
+   exposes them to Tailwind as bg-paper, text-ink-2, border-rule, etc.
+   ===================================================================== */
+:root {
+  --paper: #f4efe5; --paper-2: #ebe4d6; --card: #fbf8f2; --ink: #22252a; --ink-2: #4b4f57; --ink-3: #7b7f87;
+  --rule: #cfc6b4; --rule-2: #e2dacb; --flow: #1d6b6f; --flow-soft: #cfe3e1; --pile: #b5651d; --pile-soft: #f1dcc4; --ok: #2f6b3a;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #1d2125; --paper-2: #252a2f; --card: #23282d; --ink: #e9e4da; --ink-2: #c4bfb4; --ink-3: #8f949b;
+    --rule: #454b52; --rule-2: #32383e; --flow: #6cc1bf; --flow-soft: #24413f; --pile: #e0a05c; --pile-soft: #4a3824; --ok: #8fc79a;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #1d2125; --paper-2: #252a2f; --card: #23282d; --ink: #e9e4da; --ink-2: #c4bfb4; --ink-3: #8f949b;
+  --rule: #454b52; --rule-2: #32383e; --flow: #6cc1bf; --flow-soft: #24413f; --pile: #e0a05c; --pile-soft: #4a3824; --ok: #8fc79a;
+}
+
+@theme inline {
+  --color-paper: var(--paper); --color-paper-2: var(--paper-2); --color-card: var(--card);
+  --color-ink: var(--ink); --color-ink-2: var(--ink-2); --color-ink-3: var(--ink-3);
+  --color-rule: var(--rule); --color-rule-2: var(--rule-2);
+  --color-flow: var(--flow); --color-flow-soft: var(--flow-soft); --color-pile: var(--pile); --color-pile-soft: var(--pile-soft); --color-ok: var(--ok);
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Times New Roman", serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+@layer base {
+  html, body { background: var(--paper); color: var(--ink); }
+  body { font-family: var(--font-serif); font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--flow); outline-offset: 2px; }
+  input[type="range"] { accent-color: var(--flow); }
+}
+
+/* small reusable pieces Tailwind utilities can't express neatly */
+@layer components {
+  .btn { @apply inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-lg border border-rule bg-card px-3.5 py-2 font-sans text-[0.92rem] leading-tight transition-colors hover:border-ink-3 disabled:cursor-not-allowed disabled:opacity-45; }
+  .btn-primary { @apply border-ink bg-ink text-paper hover:opacity-90; }
+  .btn-quiet { @apply border-transparent bg-transparent hover:border-rule; }
+  .btn-sm { @apply min-h-9 px-2.5 py-1 text-[0.85rem]; }
+  .card { @apply rounded-[10px] border border-rule-2 bg-card px-4 py-3.5; }
+  .kicker { @apply font-sans text-[0.78rem] uppercase tracking-[0.08em] text-ink-3; }
+  .term { @apply cursor-help border-b border-dotted border-ink-3 hover:border-flow hover:text-flow; }
+  .simpl { @apply my-2.5 rounded-r-md border-l-[3px] border-rule bg-paper-2 px-3 py-2 font-sans text-[0.86rem] text-ink-2; }
+  .formula { @apply overflow-x-auto whitespace-pre-wrap rounded-lg bg-paper-2 px-3.5 py-3 font-mono text-[0.88rem] leading-relaxed; }
+  .choice { @apply min-h-11 cursor-pointer rounded-lg border border-rule bg-paper px-3 py-2.5 text-left font-serif hover:border-ink-3; }
+}
+
+/* SVG paint classes (CSS variables don't work in SVG presentation attributes) */
+.f-flow{fill:var(--flow)} .f-pile{fill:var(--pile)} .f-ink{fill:var(--ink-2)} .f-soft{fill:var(--rule)} .f-faint{fill:var(--rule-2)}
+.f-card{fill:var(--card)} .f-flowsoft{fill:var(--flow-soft)} .f-pilesoft{fill:var(--pile-soft)}
+.s-ink{stroke:var(--ink-2)} .s-flow{stroke:var(--flow)} .s-pile{stroke:var(--pile)} .s-faint{stroke:var(--rule)}
+.viz svg { width: 100%; height: auto; display: block; }
+.viz svg text { font-family: var(--font-sans); fill: var(--ink-2); }
+.viz svg text.mono { font-family: var(--font-mono); }
+svg text.t-ink{fill:var(--ink)} svg text.t-pile{fill:var(--pile)} svg text.t-flow{fill:var(--flow)} svg text.t-muted{fill:var(--ink-3)} svg text.t-paper{fill:var(--paper)}
+.whymode .is-pile { stroke: var(--ink); stroke-width: 2.5px; animation: pulse 1.1s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: .45; } }
+[data-inspect] { cursor: pointer; }
+
+/* on phones the pictures keep a readable minimum width and scroll inside their card */
+@media (max-width: 700px) {
+  .viz { overflow-x: auto; }
+  .viz svg { min-width: 540px; }
+  .viz svg text { font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
