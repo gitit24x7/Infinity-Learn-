@@ -1,30 +1,42 @@
-# Latency: A Puzzle Game About How AI Answers You
+# Latency Inc.: an AI shop tycoon about how AI answers you
 
-A calm puzzle game where you rediscover the ideas inference engineers use to make large language models answer quickly.
+You run an AI shop. Customers walk in with questions, sit at your GPU, and leave happy or angry.
+Every day something breaks, and the fix is a real idea that inference engineers use:
+tokens, model memory, prefill and decode, the KV cache, batching, continuous batching, paged memory,
+quantization, grouped-query attention, prefix caching, speculative decoding, FlashAttention,
+tensor parallelism and sampling, then a launch-day finale that combines them.
+
+The original step-by-step puzzles are still there as **Classic puzzle mode** (linked from the map and from every discovery card).
+
 Built with React 19, TypeScript and Tailwind CSS 4 (Vite).
 
 ## Run
 
 ```bash
 npm install
-npm run dev        # local development server
+npm run dev        # local development server (http://localhost:5173)
 npm run build      # type-check, then build dist/index.html
 ```
 
-`npm run build` inlines all JavaScript and CSS into **one self-contained `dist/index.html`** (via `vite-plugin-singlefile`).
-It works offline: open it directly in a browser.
+`npm run build` inlines everything (code, styles, fonts, sprites) into **one self-contained `dist/index.html`** that works offline.
 
 ## Where things live
 
 | Path | What it holds |
 | --- | --- |
-| `src/data/chapters.ts` | **All puzzle content** (the `CHAPTERS` array): situations, predictions, controls, simulations, goals, hints, reveals, reflections |
-| `src/data/physics.ts` | Reference GPU and model shapes, formatting, shared simulation helpers |
-| `src/data/glossary.ts` | "Explain this" definitions and their "Go deeper" links |
-| `src/data/formulas.ts` | Scratchpad formulas (step-by-step working) and the arithmetic evaluator |
-| `src/engine/` | Goal checking, control-space sampling, Web Audio sounds |
-| `src/viz/` | SVG renderers for each simulation type, and the solution distribution chart |
-| `src/components/` | Screens (home, prologue, puzzle, chapter end), drawer (notebook, map, scratchpad, save), tooltips |
-| `src/store.tsx` | In-memory game state, screen and drawer (React context) |
+| `src/tycoon/sim.ts` | The serving simulator: GPUs, models, customers, prefill/decode passes, KV memory, scheduling |
+| `src/tycoon/levels.ts` | **All tycoon content** (the `DAYS` array and `CONTROLS`): boss briefs, setups, goals, hints, discovery cards |
+| `src/tycoon/diagnose.ts` | The live "What's slowing us down?" explanation |
+| `src/tycoon/Play.tsx`, `Scene.tsx`, `Map.tsx` | The day screen, the animated shop floor and the map |
+| `src/tycoon/sprites/` | Character and emote images with their license files |
+| `src/data/chapters.ts` | Classic puzzle content (the `CHAPTERS` array) |
+| `src/data/physics.ts`, `glossary.ts`, `formulas.ts` | Shared numbers, "Explain this" definitions, scratchpad formulas |
+| `src/components/`, `src/viz/` | Classic-mode screens, drawer (glossary, notebook, map, scratchpad, save), charts |
+| `src/store.tsx` | Game state; progress is also kept in this browser, and **Save code** exports it |
 
-Progress is kept in memory only; use **Save code** to export and import it.
+## Credits
+
+- Characters ("Mini Characters") and emotes ("Emotes") by Kenney, www.kenney.nl. License: CC0 1.0 (public domain); see `src/tycoon/sprites/LICENSE-*.txt`.
+- Fonts: Pixelify Sans and Atkinson Hyperlegible, SIL Open Font License 1.1 (via @fontsource).
+
+All game numbers are simplified models of real systems, labelled as such in the game.

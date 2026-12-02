@@ -142,7 +142,7 @@ function Save() {
       if (!d || d.v !== 1 || typeof d.s !== "object") throw new Error();
       const n: GameState = { ...initialState(), ...d.s };
       n.solved = Object.fromEntries(Object.entries(n.solved || {}).filter(([k]) => ALL.some(p => p.id === k)));
-      setState(() => n); setMsg("Loaded."); setTimeout(() => { closeDrawer(); go({ name: "home" }); }, 400);
+      setState(() => n); setMsg("Loaded."); setTimeout(() => { closeDrawer(); go({ name: "map" }); }, 400);
     } catch { setMsg("That code couldn't be read."); }
   };
   const ta = "min-h-[90px] w-full rounded-md border border-rule bg-paper p-2 font-mono text-[0.78rem]";

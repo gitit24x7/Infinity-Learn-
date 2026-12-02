@@ -36,7 +36,7 @@ export function Prologue() {
   const note = active == null ? "Thicker line = more attention." : active === 0 ? "“The” is the first word: there is nothing earlier to look at."
     : active === 7 ? "“it” attends most strongly to “cat”: that is how the model resolves what “it” refers to."
     : `“${WORDS[active]}” looks most at “${WORDS[+topJ![0]]}”. Each word only looks backward, at words that came before it.`;
-  const finish = () => { setState(s => ({ ...s, seenPrologue: true })); go({ name: "puzzle", id: "c1p1" }); };
+  const finish = () => { setState(s => ({ ...s, seenPrologue: true })); go({ name: "map" }); };
 
   return <section className="max-w-[760px]">
     <div className="flex items-center justify-between"><div className="kicker">Prologue · Attention, the foundation</div><button className="btn btn-quiet btn-sm" onClick={finish}>Skip</button></div>

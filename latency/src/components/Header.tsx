@@ -8,7 +8,7 @@ export function Header() {
     if (on) { SFX.ensure()?.resume?.(); SFX.tone(660, 0.25, 0.04); }
     setState(s => ({ ...s, sound: on }));
   };
-  const nav: [string, () => void][] = [["Stack map", () => openDrawer("map")], ["Field notebook", () => openDrawer("notebook")], ["Scratchpad", () => openDrawer("calc")], ["Save code", () => openDrawer("save")]];
+  const nav: [string, () => void][] = [["Back to Latency Inc.", () => go({ name: "map" })], ["Stack map", () => openDrawer("map")], ["Field notebook", () => openDrawer("notebook")], ["Scratchpad", () => openDrawer("calc")], ["Save code", () => openDrawer("save")]];
   return <header className="z-20 flex flex-wrap items-center gap-2 border-b border-rule-2 bg-paper/95 px-4 py-1.5 backdrop-blur md:sticky md:top-0">
     <button className="flex min-h-11 cursor-pointer items-center gap-2.5" onClick={() => go({ name: "home" })} aria-label="Back to chapters">
       <b className="text-[1.35rem] font-medium tracking-wide">Latency</b><span className="hidden text-sm text-ink-3 sm:inline">a puzzle game about how AI answers you</span>

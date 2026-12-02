@@ -3,7 +3,7 @@
    One React context holds game progress, the current screen and the
    side drawer (explain / notebook / map / scratchpad / save).
    ===================================================================== */
-import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import type { Metrics, Params } from "./types";
 import { SFX } from "./engine/audio";
 
@@ -13,8 +13,10 @@ export type GameState = {
   notes: Record<string, { mine: string; formula: string }>;
   predictions: Record<string, number>;
   sound: boolean;
+  /** Latency Inc.: best stars (1–3) earned per day */
+  days: Record<string, number>;
 };
-export type Screen = { name: "home" } | { name: "prologue" } | { name: "puzzle"; id: string } | { name: "chapterEnd"; id: string };
+export type Screen = { name: "map" } | { name: "day"; id: string } | { name: "home" } | { name: "prologue" } | { name: "puzzle"; id: string } | { name: "chapterEnd"; id: string };
 export type DrawerKind = "term" | "notebook" | "map" | "calc" | "save";
 export type DrawerState = { kind: DrawerKind; trail: string[] } | null;
 
@@ -27,11 +29,19 @@ type Ctx = {
 };
 const GameCtx = createContext<Ctx | null>(null);
 
-export const initialState = (): GameState => ({ seenPrologue: false, solved: {}, notes: {}, predictions: {}, sound: false });
+export const initialState = (): GameState => ({ seenPrologue: false, solved: {}, notes: {}, predictions: {}, sound: false, days: {} });
+
+/* progress is also kept in this browser for convenience; the save code still works everywhere */
+const KEY = "latency-progress-v1";
+function loadLocal(): GameState {
+  try { const raw = localStorage.getItem(KEY); if (raw) return { ...initialState(), ...JSON.parse(raw) }; } catch { /* storage blocked */ }
+  return initialState();
+}
 
 export function GameProvider({ children }: { children: ReactNode }) {
-  const [state, setRaw] = useState<GameState>(initialState);
-  const [screen, setScreen] = useState<Screen>({ name: "home" });
+  const [state, setRaw] = useState<GameState>(loadLocal);
+  const [screen, setScreen] = useState<Screen>({ name: "map" });
+  useEffect(() => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* storage blocked */ } }, [state]);
   const [drawer, setDrawer] = useState<DrawerState>(null);
   const setState = useCallback((f: (s: GameState) => GameState) => setRaw(s => { const n = f(s); SFX.enabled = n.sound; return n; }), []);
   const go = useCallback((s: Screen) => { setScreen(s); window.scrollTo(0, 0); }, []);
